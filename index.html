@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALEMÃO SENSI 👑 | AL👑</title>
+    <style>
+        :root {
+            --primary-color: #ff1a1a;
+            --bg-dark: #0a0a0a;
+            --card-bg: #141414;
+            --input-bg: #1a1a1a;
+            --text-gray: #888;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background-color: var(--bg-dark);
+            color: white; font-family: 'Segoe UI', sans-serif;
+            display: flex; justify-content: center;
+            overflow-x: hidden;
+        }
+
+        canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+
+        .panel {
+            width: 90%; max-width: 400px;
+            margin: 20px 0; padding: 20px;
+            background: var(--bg-dark);
+            border: 1px solid #333; border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.1);
+            position: relative; z-index: 1;
+        }
+
+        .header { text-align: center; margin-bottom: 20px; }
+        .header h1 { color: var(--primary-color); margin: 0; font-size: 22px; text-shadow: 0 0 10px rgba(255,0,0,0.5); }
+        .header span { font-size: 10px; color: var(--text-gray); letter-spacing: 2px; }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 10px; padding: 15px; margin-bottom: 15px;
+            border: 1px solid #222;
+        }
+
+        .section-title {
+            color: var(--primary-color); font-size: 12px;
+            font-weight: bold; margin-bottom: 15px;
+            display: flex; align-items: center; gap: 8px;
+            text-transform: uppercase;
+        }
+
+        .func-btn {
+            background: var(--input-bg); border: 1px solid #333;
+            padding: 12px; border-radius: 8px; margin-bottom: 8px;
+            display: flex; align-items: center; justify-content: space-between;
+            font-size: 13px; color: #ccc; cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .dot { height: 12px; width: 12px; border: 2px solid #444; border-radius: 50%; transition: 0.3s; }
+        .active .dot { background: var(--primary-color); border-color: var(--primary-color); box-shadow: 0 0 10px var(--primary-color); }
+        .active { border-color: var(--primary-color); color: #fff; background: #1a0505; }
+
+        input, select {
+            width: 100%; background: var(--input-bg); border: 1px solid #333;
+            color: white; padding: 10px; border-radius: 5px; margin-bottom: 10px; box-sizing: border-box; outline: none;
+        }
+
+        .btn-gerar {
+            background: #222; border: 1px solid var(--primary-color);
+            color: white; width: 100%; padding: 12px; border-radius: 8px;
+            font-weight: bold; cursor: pointer; margin-top: 5px;
+            transition: 0.3s;
+        }
+
+        #sensi_result {
+            margin-top: 15px; padding: 10px; background: #000;
+            border-radius: 8px; border-left: 3px solid var(--primary-color);
+            font-family: monospace; font-size: 13px; line-height: 1.6; color: #00ff00;
+            display: none;
+        }
+
+        .footer-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .btn-ff { background: #1b431e; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .btn-max { background: #7a4a1f; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
+        input[type=range] { accent-color: var(--primary-color); margin-top: 10px; cursor: pointer; }
+    </style>
+</head>
+<body onclick="tocarMusica()">
+
+    <canvas id="rain"></canvas>
+
+    <audio id="musicaItachi" loop>
+        <source src="https://www.myinstants.com/media/sounds/rap-do-itachi-7-minutoz.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="panel">
+        <div class="header">
+            <h1>ALEMÃO SENSI 👑</h1>
+            <span>TAG: AL👑</span>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🎯 AUXÍLIOS DE MIRA</div>
+            <div class="func-btn" id="aim_boot" onclick="toggleFunc(this)">Aim Boot (100% CAPA) <div class="dot"></div></div>
+            <div class="func-btn" id="aim_neck" onclick="toggleFunc(this)">Aim Neck (60% CAPA) <div class="dot"></div></div>
+            <div class="func-btn" id="aim_shot" onclick="toggleFunc(this)">Aim Shot (Parede) <div class="dot"></div></div>
+            <div class="func-btn" id="aim_pixel" onclick="toggleFunc(this)">Aim Pixel (Auto-Pull) <div class="dot"></div></div>
+            <div class="func-btn" id="lock_body" onclick="toggleFunc(this)">Travar Mira no Corpo <div class="dot"></div></div>
+            <div class="func-btn" id="no_recoil" onclick="toggleFunc(this)">No Recoil (7 Tiros) <div class="dot"></div></div>
+            
+            <div style="font-size: 11px; color: var(--text-gray); margin-top: 10px;">
+                Aim FOV: <span id="fovVal">180</span>°
+                <input type="range" id="fov_range" min="0" max="360" value="180" style="width:100%" oninput="updateFOV(this.value)">
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🚀 SISTEMA</div>
+            <div class="func-btn" id="bypass" onclick="toggleFunc(this)">🛡️ BYPASS ANTI-BAN (24H) <div class="dot"></div></div>
+            <div class="func-btn" id="lag_zero" onclick="toggleFunc(this)">⚡ ZERO INPUT LAG <div class="dot"></div></div>
+            <div class="func-btn" id="clean_cache" onclick="toggleFunc(this)">🧹 CLEAN CACHE <div class="dot"></div></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📱 GERADOR DE SENSI</div>
+            <input type="text" id="device_model" placeholder="Marca/Modelo do Dispositivo">
+            <select id="sensi_lvl">
+                <option value="alta">Sensibilidade Alta</option>
+                <option value="media">Sensibilidade Média</option>
+                <option value="baixa">Sensibilidade Baixa</option>
+            </select>
+            <select id="play_style">
+                <option value="Instaplay">Instaplay</option>
+                <option value="Insane Drive">Insane Drive</option>
+                <option value="Pulante Player">Pulante Player</option>
+                <option value="Freestyle">Freestyle</option>
+                <option value="Jogador de Apostado">Jogador de Apostado</option>
+                <option value="Misturado">Tudo Misturado</option>
+            </select>
+            <select id="dpi_val">
+                <option value="600">+600 DPI</option>
+                <option value="-600">-600 DPI</option>
+                <option value="1000">+1000 DPI</option>
+                <option value="0">Sem DPI</option>
+            </select>
+            <button class="btn-gerar" onclick="gerarSensi()">GERAR SENSI ÚNICA</button>
+            <div id="sensi_result"></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🎨 PERSONALIZAÇÃO</div>
+            <input type="color" id="main_color" value="#ff1a1a" style="height: 40px; cursor: pointer;" onchange="mudarCor(this.value)">
+            <div class="footer-btns">
+                <button class="btn-ff" onclick="alert('Iniciando Free Fire...')">ABRIR FF</button>
+                <button class="btn-max" onclick="alert('Iniciando Free Fire Max...')">ABRIR MAX</button>
+            </div>
+        </div>
+
+        <div style="text-align: center; font-size: 9px; color: #444; margin-top: 5px;">
+            AL👑 SECURITY SYSTEM - ATIVO 24H
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('rain');
+        const ctx = canvas.getContext('2d');
+        let corAtual = localStorage.getItem('panel_color') || "#ff1a1a";
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let pingos = [];
+        for(let i=0; i<100; i++) pingos.push({x: Math.random()*canvas.width, y: Math.random()*canvas.height, l: Math.random()*20+10, v: Math.random()*5+2});
+
+        function animar() {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+            ctx.strokeStyle = corAtual;
+            ctx.lineWidth = 1;
+            pingos.forEach(p => {
+                ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x, p.y+p.l); ctx.stroke();
+                p.y += p.v; if(p.y > canvas.height) p.y = -20;
+            });
+            requestAnimationFrame(animar);
+        }
+        animar();
+
+        function mudarCor(val) {
+            corAtual = val;
+            localStorage.setItem('panel_color', val);
+            document.documentElement.style.setProperty('--primary-color', val);
+        }
+
+        function toggleFunc(el) {
+            el.classList.toggle('active');
+            localStorage.setItem(el.id, el.classList.contains('active'));
+        }
+
+        function updateFOV(val) {
+            document.getElementById('fovVal').innerText = val;
+            localStorage.setItem('fov_range', val);
+        }
+
+        function gerarSensi() {
+            const resultBox = document.getElementById('sensi_result');
+            const nivel = document.getElementById('sensi_lvl').value;
+            let min = nivel === 'alta' ? 170 : (nivel === 'media' ? 120 : 50);
+            let max = nivel === 'alta' ? 200 : (nivel === 'media' ? 169 : 119);
+            const r = () => Math.floor(Math.random() * (max - min + 1)) + min;
+            
+            const sensiData = `GERAL: ${r()}<br>RED DOT: ${r()}<br>2X: ${r()}<br>4X: ${r()}<br>AWM: ${Math.floor(Math.random()*100)}<br>OLHADINHA: ${r()}`;
+            resultBox.innerHTML = sensiData;
+            resultBox.style.display = 'block';
+            localStorage.setItem('last_sensi', sensiData);
+        }
+
+        // FUNÇÃO PARA TOCAR O RAP DO ITACHI NO PRIMEIRO CLIQUE
+        let tocando = false;
+        function tocarMusica() {
+            const audio = document.getElementById('musicaItachi');
+            if(!tocando) {
+                audio.play();
+                tocando = true;
+            }
+        }
+
+        window.onload = function() {
+            document.querySelectorAll('.func-btn').forEach(btn => {
+                if(localStorage.getItem(btn.id) === 'true') btn.classList.add('active');
+            });
+            if(localStorage.getItem('panel_color')) mudarCor(localStorage.getItem('panel_color'));
+            if(localStorage.getItem('fov_range')) {
+                document.getElementById('fov_range').value = localStorage.getItem('fov_range');
+                document.getElementById('fovVal').innerText = localStorage.getItem('fov_range');
+            }
+            if(localStorage.getItem('last_sensi')) {
+                document.getElementById('sensi_result').innerHTML = localStorage.getItem('last_sensi');
+                document.getElementById('sensi_result').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>
